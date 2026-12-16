@@ -3,19 +3,15 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
+    [Tooltip("Dégat infligé par l'entité")]
     public int damage = 10;
+    [Tooltip("Temps de recharge entre chaque attack de l'entité")]
     public float cooldown = 1f;
     private bool playerIsPresent=false;
     private IsAttackable isAttackable;
     private float timer;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake(){
         float timer = Time.time;
-    }
-
-    void Start()
-    {
-        
     }
 
     void OnTriggerEnter(Collider other)
@@ -45,5 +41,4 @@ public class EnemyAttack : MonoBehaviour
             timer = Time.time + cooldown;
         }
     }
-    
 }
