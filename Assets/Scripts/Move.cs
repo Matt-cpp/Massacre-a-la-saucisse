@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Move : MonoBehaviour
 {
-    private float speed;
-    GameObject player;
+    public float speed;
+    public GameObject player;
 
     Rigidbody rigid;
 
@@ -17,6 +17,8 @@ public class Move : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        rigid.linearVelocity = new Vector3(1,0,0).normalized * speed;
+        Vector3 selfPos = transform.position;
+        Vector3 playerPos = player.transform.position;
+        rigid.linearVelocity = new Vector3(playerPos.x-selfPos.x,0,playerPos.z-selfPos.z).normalized * speed;
     }
 }
